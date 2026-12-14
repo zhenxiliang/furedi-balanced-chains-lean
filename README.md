@@ -62,15 +62,22 @@ W=\binom{n}{\lfloor n/2\rfloor}, \qquad 2^n=kW+r, \qquad 0\le r<W.
 
 ## 复现与引用
 
-在仓库根目录使用 Python 3.9 或更高版本运行以下命令，依次核对源码与编译记录、重新生成 545 个数据模块、复算论文中的数值估计。
+**2026 年 12 月 14 日核验更新**　[数学源码清单](CODE.sha256)保持不变。
+
+- [无库对象缓存的重建](reviews/source/README.md)从源码编译了 931 个项目模块和 2,016 个外部库模块。两次构建的这些对象逐文件哈希一致。
+- [官方 Lean 4.36.0 构建](reviews/lean436/README.md)在新的项目目录中通过。随附迁移差异和重建命令，保留原版工具链锁。
+- [Nanoda 的检查记录](reviews/external/README.md)显示，从 4.19 修复版导出的 64,821 个声明均通过检查。这一数字包括依赖声明。
+
+使用 Python 3.9 以上版本和 Git，在仓库根目录核对原始记录和新增证据、重建新版输入、重新生成 545 个数据模块并复算论文中的数值估计。
 
 ```sh
 python3 -B -I scripts/verify_snapshot.py
+python3 -B -I scripts/verify_evidence.py
 python3 -B -I scripts/reproduce.py
 python3 -B -I reviews/article/replay.py
 ```
 
-Lean 构建使用带[上游修复 #8060](https://github.com/leanprover/lean4/pull/8060) 的 4.19.0。上述脚本不运行 Lean。独立的全量内核重放尚无完整通过记录。详见[编译与命题核验](reviews/fresh/README.md)、[论文修订记录](reviews/article/README.md)和[排版说明](paper/README.md)。
+上述命令不运行 Lean。原版构建使用回补[上游修复 #8060](https://github.com/leanprover/lean4/pull/8060)的 Lean 4.19.0。另行进行的全量空内核重放尚无完整通过记录。详见[编译与命题核验](reviews/fresh/README.md)、[论文修订记录](reviews/article/README.md)和[排版说明](paper/README.md)。
 
 本文为预印本，尚未经独立同行评审。GPT 参与了推导、写作与形式化。0 至 52 维使用 [Robert Barritz 的整数证书数据](finite/README.md)，沿用 CC0 许可。原创代码采用 PolyForm Noncommercial 1.0.0，论文和原创文档采用 CC BY-NC 4.0。
 

@@ -1,0 +1,13 @@
+{
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "frozen_source": "83494df9dbe0fab953611325134eb40f83e8868753c2685532617c3892292077",
+  "port": "16623b75c0759a06f8d0027659a0bf482d6f62b8fbfbb0147d0ffb84e70e8817",
+  "changed": 222,
+  "common": 933,
+  "object_inventory": "b44c810dcc97da3ac3febce26ac9b6e9f5ebb53360dff2e1133dfac32ef5066c",
+  "build_log": "2edbd1d3a8caa19d0065f28224a400e96ceb9921b146720471ad14f73a602adc",
+  "project_objects": 931,
+  "project_cache_at_start": 0,
+  "dependencies": "pinned external packages with object files",
+  "public_source_commit": "14acd68a3239b489548560855bfb13bc79ec2078"
+}

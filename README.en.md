@@ -62,15 +62,22 @@ A [separate result](lean/Furedi320.lean) allows any number of chains from $W$ to
 
 ## Verification and citation
 
-These offline commands require Python 3.9 or later. They check source and build records, regenerate 545 data modules and repeat numerical checks for the paper.
+**Verification update, 14 December 2026**　The [original Lean source inventory](CODE.sha256) is unchanged.
+
+- A [rebuild from source](reviews/source/README.md) produced 931 project modules and 2,016 external library modules. Every object hash matched the separate build.
+- The [port to the official Lean 4.36.0 release](reviews/lean436/README.md) compiled with an empty project build directory. The migration patch and reconstruction command are included.
+- [Nanoda](reviews/external/README.md) accepted all 64,821 declarations in the export from the corrected 4.19 build, including dependencies.
+
+The offline checks below require Python 3.9 or later and Git. They validate the records, reconstruct the port, regenerate 545 data modules and repeat the numerical checks for the paper.
 
 ```sh
 python3 -B -I scripts/verify_snapshot.py
+python3 -B -I scripts/verify_evidence.py
 python3 -B -I scripts/reproduce.py
 python3 -B -I reviews/article/replay.py
 ```
 
-The commands do not invoke Lean. The archived build used Lean 4.19.0 with the upstream [#8060 fix](https://github.com/leanprover/lean4/pull/8060). A complete independent kernel replay remains unconfirmed. See [build records](reviews/fresh/README.md), [manuscript revisions](reviews/article/README.md) and [typesetting](paper/README.md).
+The commands do not invoke Lean. The archived build used Lean 4.19.0 with the upstream [#8060 fix](https://github.com/leanprover/lean4/pull/8060). The separate replay in an initially empty Lean kernel has no complete pass on record yet. See [build records](reviews/fresh/README.md), [manuscript revisions](reviews/article/README.md) and [typesetting](paper/README.md).
 
 This preprint has not undergone independent peer review. GPT assisted with the mathematics, writing and formalization. [Robert Barritz’s original certificate data](finite/README.md) through dimension 52 retain their CC0 terms. The original code uses PolyForm Noncommercial 1.0.0, and the manuscript and original documentation use CC BY-NC 4.0.
 

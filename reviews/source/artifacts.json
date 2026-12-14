@@ -1,0 +1,64 @@
+{
+  "Cli": {
+    "commit": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+    "lean_objects": 0
+  },
+  "LeanSearchClient": {
+    "commit": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "lean_objects": 4
+  },
+  "Qq": {
+    "commit": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "lean_objects": 12
+  },
+  "aesop": {
+    "commit": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "lean_objects": 130
+  },
+  "batteries": {
+    "commit": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "lean_objects": 71
+  },
+  "importGraph": {
+    "commit": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "lean_objects": 2
+  },
+  "mathlib": {
+    "commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "lean_objects": 1782
+  },
+  "plausible": {
+    "commit": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "lean_objects": 8
+  },
+  "project": {
+    "lean_objects": 931,
+    "manifest": "83494df9dbe0fab953611325134eb40f83e8868753c2685532617c3892292077"
+  },
+  "proofwidgets": {
+    "commit": "c4919189477c3221e6a204008998b0d724f49904",
+    "lean_objects": 7
+  },
+  "proofwidgets_javascript_assets": {
+    "animatedHtml.js": "8fae7654cd169cca8799fd54243df28cc66df5a6df6771ad8d5efb6ef4917669",
+    "cancellable.js": "1fe9ff8a19369576cdb91fb71926694294e8a70d492193b03a877bc8334062e8",
+    "d3Graph.js": "a1d475925f84ee98c07ab7f47b66d723ce6fdbe1fe541358c562d9335d3dcb12",
+    "exprPresentation.js": "f2e3ead7d8be112529fa18917b905a02d7993c306bf0b4d6c5e02b4be44aea7c",
+    "filterDetails.js": "31e446fef2dd4a6153c219ebf91b59947aa9811e0a6cd7ce03b403ba0a3769cb",
+    "goalTypePanel.js": "07da0623874c113da0d4b6fbb66176cda54857cbad8fe25eea371388cc5cb15c",
+    "htmlDisplay.js": "8847d96c30793801ca5561b3a7eea28ff1edd1be86776407bcfcf46e45236b92",
+    "htmlDisplayPanel.js": "7dbe9fa6a6ca34efba86eb9cc3f3156111e616591bddcd2a9190c37105f8b183",
+    "index.js": "a5336c5425f7cbeefbb15b84ce8fecdbb0fe52b98cfc4ea1bc50a6c2c5a548a9",
+    "interactiveExpr.js": "2f90d386b9207893de70dc589d8bdd375ea063d4d4e4f88371a9949cfa2f540e",
+    "interactiveSvg.js": "29de79351db3cc2ccc36bfe73a2ed7698d87a5b1339d558787caacd7b39f13a8",
+    "lake.trace": "37380981568d4047ae48c2b08decaebf0fcccb24f5f040a10634a10f250f522d",
+    "makeEditLink.js": "ad9b49e146566a1552956e89525ff3784660da014027d06e9e5eda6df88ceb4d",
+    "ofRpcMethod.js": "0dfe44a337580532de92f3815e13870a9e4d1a8ebd4cd292392ca7b4fbebe83a",
+    "penroseCanvas.js": "f7709c9797a59f3791552ab074eda980c6831225cc1d42b36872941b014c197a",
+    "penroseDisplay.js": "2735b663ed7ccb521c18a8d0771b7b70ba28d9f3b9c0828509468843ad82eb39",
+    "presentSelection.js": "c5b01c4664372e640bcead9ceb75f8a76ff4d45d02dd63a22b400d4cb8fcfd1f",
+    "rbTree.js": "c0f8fbf000e2a05614083c0aa1082d2eda77a3ff7123d33fc8adcad16db0bae8",
+    "recharts.js": "a46287b0ee37bb92d76e56ca605fc63439c3fe592256f4c5ad4eb388595f1451",
+    "rubiks.js": "8026cb0e2485f26dcc4ae1067b5a9827dc893904c8697abf51ed4cedb5e2b073"
+  }
+}

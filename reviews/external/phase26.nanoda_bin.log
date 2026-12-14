@@ -1,0 +1,192 @@
+theorem Furedi.furedi (n : Nat) :
+  Exists
+    (fun (C : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))) → Finset (Finset (Fin n))) =>
+    And (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))), Finset.Nonempty (C i))
+      (And
+        (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))) (X : Finset (Fin n)),
+        Membership.mem (C i) X → (forall (Y : Finset (Fin n)),
+        Membership.mem (C i) Y → Or (HasSubset.Subset X Y) (HasSubset.Subset Y X)))
+        (And
+          (forall (X : Finset (Fin n)),
+          ExistsUnique
+            (fun (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))) => Membership.mem (C i) X))
+          (And
+            (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))),
+            Eq (Finset.card (C i))
+              (HAdd.hAdd
+                (HDiv.hDiv (HPow.hPow (OfNat.ofNat 2) n)
+                  (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))))
+                (ite
+                  (LT.lt (Fin.val i)
+                    (HMod.hMod (HPow.hPow (OfNat.ofNat 2) n)
+                      (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))))) (OfNat.ofNat 1)
+                  (OfNat.ofNat 0))))
+            (forall (i j : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))),
+            LE.le (Finset.card (C i)) (HAdd.hAdd (Finset.card (C j)) (OfNat.ofNat 1))))))) :=
+  _
+
+theorem Furedi.optimal (n : Nat) :
+  And
+    (Exists
+      (fun (C : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))) → Finset (Finset (Fin n))) =>
+      And (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))), Finset.Nonempty (C i))
+        (And
+          (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))) (X : Finset (Fin n)),
+          Membership.mem (C i) X → (forall (Y : Finset (Fin n)),
+          Membership.mem (C i) Y → Or (HasSubset.Subset X Y) (HasSubset.Subset Y X)))
+          (And
+            (forall (X : Finset (Fin n)),
+            ExistsUnique
+              (fun (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))) =>
+              Membership.mem (C i) X))
+            (forall (i j : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))),
+            LE.le (Finset.card (C i)) (HAdd.hAdd (Finset.card (C j)) (OfNat.ofNat 1)))))))
+    (forall {m : Nat} (C : Fin m → Finset (Finset (Fin n))),
+    (forall (i : Fin m) (X : Finset (Fin n)),
+      Membership.mem (C i) X → (forall (Y : Finset (Fin n)),
+      Membership.mem (C i) Y → Or (HasSubset.Subset X Y) (HasSubset.Subset Y X))) →
+    (forall (X : Finset (Fin n)), Exists (fun (i : Fin m) => Membership.mem (C i) X)) → LE.le
+      (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))) m) :=
+  _
+
+theorem Furedi.labeled (n : Nat) (s : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))) → Nat)
+  (total :
+    Eq (Finset.sum Finset.univ (fun (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))) => s i))
+      (HPow.hPow (OfNat.ofNat 2) n))
+  (balanced :
+    (forall (i j : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))),
+    LE.le (s i) (HAdd.hAdd (s j) (OfNat.ofNat 1)))) :
+  Exists
+    (fun (C : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))) → Finset (Finset (Fin n))) =>
+    And
+      (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))),
+      And (Finset.Nonempty (C i)) (Eq (Finset.card (C i)) (s i)))
+      (And
+        (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))) (X : Finset (Fin n)),
+        Membership.mem (C i) X → (forall (Y : Finset (Fin n)),
+        Membership.mem (C i) Y → Or (HasSubset.Subset X Y) (HasSubset.Subset Y X)))
+        (forall (X : Finset (Fin n)),
+        ExistsUnique
+          (fun (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))) =>
+          Membership.mem (C i) X)))) :=
+  _
+
+theorem Furedi.extend_every_matching (n m : Nat) (lo : LE.le (OfNat.ofNat 53) n)
+  (odd : Eq n (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) m) (OfNat.ofNat 1)))
+  (π :
+    Equiv (Subtype (fun (x : BooleanExtensions.Cube n) => Membership.mem (Furedi.lev n m) x))
+      (Subtype
+        (fun (x : BooleanExtensions.Cube n) =>
+        Membership.mem (Furedi.lev n (HAdd.hAdd m (OfNat.ofNat 1))) x)))
+  (sub :
+    (forall (z : Subtype (fun (x : BooleanExtensions.Cube n) => Membership.mem (Furedi.lev n m) x)),
+    HasSubset.Subset (Subtype.val z) (Subtype.val (DFunLike.coe π z)))) :
+  Exists
+    (fun (C :
+        Subtype (fun (x : BooleanExtensions.Cube n) => Membership.mem (Furedi.lev n m) x) → Finset
+          (Finset (Fin n))) =>
+    And
+      (forall (z :
+          Subtype (fun (x : BooleanExtensions.Cube n) => Membership.mem (Furedi.lev n m) x)),
+      And (Finset.Nonempty (C z))
+        (And (Membership.mem (C z) (Subtype.val z))
+          (Membership.mem (C z) (Subtype.val (DFunLike.coe π z)))))
+      (And
+        (forall (i :
+            Subtype (fun (x : BooleanExtensions.Cube n) => Membership.mem (Furedi.lev n m) x))
+          (X : Finset (Fin n)),
+        Membership.mem (C i) X → (forall (Y : Finset (Fin n)),
+        Membership.mem (C i) Y → Or (HasSubset.Subset X Y) (HasSubset.Subset Y X)))
+        (And
+          (forall (X : Finset (Fin n)),
+          ExistsUnique
+            (fun (i :
+                Subtype
+                  (fun (x : BooleanExtensions.Cube n) => Membership.mem (Furedi.lev n m) x)) =>
+            Membership.mem (C i) X))
+          (forall (i j :
+              Subtype (fun (x : BooleanExtensions.Cube n) => Membership.mem (Furedi.lev n m) x)),
+          LE.le (Finset.card (C i)) (HAdd.hAdd (Finset.card (C j)) (OfNat.ofNat 1)))))) :=
+  _
+
+theorem Furedi.all_checks : Furedi.StripChecks := _
+
+theorem Furedi.compressed_4202 (n : Nat) (e : LE.le n (OfNat.ofNat 4202)) : Furedi.BalancedMin n :=
+  _
+
+theorem Furedi.exact_counts_iff (n m : Nat)
+  (hn : LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 320)) n) :
+  Iff
+    (Exists
+      (fun (C : Fin m → Finset (Finset (Fin n))) =>
+      And (forall (i : Fin m), Finset.Nonempty (C i))
+        (And
+          (forall (i : Fin m) (X : Finset (Fin n)),
+          Membership.mem (C i) X → (forall (Y : Finset (Fin n)),
+          Membership.mem (C i) Y → Or (HasSubset.Subset X Y) (HasSubset.Subset Y X)))
+          (And
+            (forall (X : Finset (Fin n)), ExistsUnique (fun (i : Fin m) => Membership.mem (C i) X))
+            (forall (i j : Fin m),
+            LE.le (Finset.card (C i)) (HAdd.hAdd (Finset.card (C j)) (OfNat.ofNat 1)))))))
+    (And (LE.le (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))) m)
+      (LE.le m (HPow.hPow (OfNat.ofNat 2) n))) :=
+  _
+
+theorem Furedi.prescribed_family (n m : Nat)
+  (hn : LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 320)) n)
+  (lo : LE.le (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))) m)
+  (hi : LE.le m (HPow.hPow (OfNat.ofNat 2) n)) :
+  Exists
+    (fun (C : Fin m → Finset (Finset (Fin n))) =>
+    And (forall (i : Fin m), Finset.Nonempty (C i))
+      (And
+        (forall (i : Fin m) (X : Finset (Fin n)),
+        Membership.mem (C i) X → (forall (Y : Finset (Fin n)),
+        Membership.mem (C i) Y → Or (HasSubset.Subset X Y) (HasSubset.Subset Y X)))
+        (And (forall (X : Finset (Fin n)), ExistsUnique (fun (i : Fin m) => Membership.mem (C i) X))
+          (And
+            (forall (i : Fin m),
+            Eq (Finset.card (C i))
+              (HAdd.hAdd (HDiv.hDiv (HPow.hPow (OfNat.ofNat 2) n) m)
+                (ite (LT.lt (Fin.val i) (HMod.hMod (HPow.hPow (OfNat.ofNat 2) n) m)) (OfNat.ofNat 1)
+                  (OfNat.ofNat 0))))
+            (forall (i j : Fin m),
+            LE.le (Finset.card (C i)) (HAdd.hAdd (Finset.card (C j)) (OfNat.ofNat 1))))))) :=
+  _
+
+theorem Furedi.minimum_family (n : Nat)
+  (hn : LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 320)) n) :
+  Exists
+    (fun (C : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))) → Finset (Finset (Fin n))) =>
+    And (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))), Finset.Nonempty (C i))
+      (And
+        (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))) (X : Finset (Fin n)),
+        Membership.mem (C i) X → (forall (Y : Finset (Fin n)),
+        Membership.mem (C i) Y → Or (HasSubset.Subset X Y) (HasSubset.Subset Y X)))
+        (And
+          (forall (X : Finset (Fin n)),
+          ExistsUnique
+            (fun (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))) => Membership.mem (C i) X))
+          (And
+            (forall (i : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))),
+            Eq (Finset.card (C i))
+              (HAdd.hAdd
+                (HDiv.hDiv (HPow.hPow (OfNat.ofNat 2) n)
+                  (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))))
+                (ite
+                  (LT.lt (Fin.val i)
+                    (HMod.hMod (HPow.hPow (OfNat.ofNat 2) n)
+                      (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2))))) (OfNat.ofNat 1)
+                  (OfNat.ofNat 0))))
+            (forall (i j : Fin (Nat.choose n (HDiv.hDiv n (OfNat.ofNat 2)))),
+            LE.le (Finset.card (C i)) (HAdd.hAdd (Finset.card (C j)) (OfNat.ofNat 1))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 64821 declarations with no errors

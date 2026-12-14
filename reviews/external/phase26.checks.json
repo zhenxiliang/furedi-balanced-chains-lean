@@ -1,0 +1,27 @@
+{
+  "export": "phase26.ndjson",
+  "size": 437409766,
+  "sha256": "2fa9bcdd913a79ff595fa5aaf239a972ff9aded318529f85ebdb0913f2352d89",
+  "entries": [
+    "Furedi.furedi",
+    "Furedi.optimal",
+    "Furedi.labeled",
+    "Furedi.extend_every_matching",
+    "Furedi.all_checks",
+    "Furedi.compressed_4202",
+    "Furedi.exact_counts_iff",
+    "Furedi.prescribed_family",
+    "Furedi.minimum_family"
+  ],
+  "checks": {
+    "nanoda_bin": {
+      "sha256": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c",
+      "exit": 0,
+      "arguments": [
+        "phase26.config"
+      ],
+      "log": "phase26.nanoda_bin.log",
+      "log_sha256": "e1cc898fb6b6d0b214f9bfc35bd3f822d86efbc49759f5a0265e8ad09d89f33f"
+    }
+  }
+}
