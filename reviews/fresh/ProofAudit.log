@@ -1,0 +1,22 @@
+Checked 930 source modules and 31134 theorem entries including private helpers
+Transitive axioms [propext, Quot.sound, Classical.choice]
+Furedi.furedi uses all 19 checked dependencies
+Furedi.optimal uses all 2 checked dependencies
+Furedi.labeled uses all 3 checked dependencies
+Furedi.extend_every_matching uses all 16 checked dependencies
+Furedi.balancedMin_le_52 uses all 28 checked dependencies
+Furedi.Outer.extend_by_half uses all 68 checked dependencies
+Furedi.Outer.FiniteTable.all_by_half uses all 2041 checked dependencies
+Furedi.Outer.Design.Middle.complete uses all 360 checked dependencies
+Furedi.Outer.Design.Panels.Map.all_panels uses all 21 checked dependencies
+Furedi.Outer.Design.Chart.high_central uses all 2 checked dependencies
+Furedi.Outer.Design.all_bases uses all 5 checked dependencies
+Furedi.template_family uses all 31 checked dependencies
+Furedi.template_minimum_family uses all 5 checked dependencies
+Furedi.remaining_suffices uses all 4 checked dependencies
+Furedi.minimum_family uses all 5 checked dependencies
+Furedi.exact_counts_iff uses all 2 checked dependencies
+Furedi.reduced_odd_iff uses all 2 checked dependencies
+Furedi.exact_uniform uses all 7 checked dependencies
+Furedi.assignment uses all 9 checked dependencies
+Furedi.safe_shadow uses all 6 checked dependencies

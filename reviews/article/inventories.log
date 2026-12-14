@@ -1,0 +1,15 @@
+n=279 table 139 129 10 39 j,d 11 2 r q a 120 129 124
+501 OK
+1001 OK
+1501 OK
+2001 OK
+2501 OK
+3001 OK
+3501 OK
+4001 OK
+Counter({'birth_classes': 2151988, 'templates/test': 372353, 'n': 2075, 'style=0': 1437, 'style=1': 638, '(6.1)': 180, 'movements': 117, '(6.2)': 34, 'transfer_dims': 28})
+max inverse size slack 0.8568806049721975 967 3
+max reciprocal tail margin 0.9608396723641727 61 26
+max special sum 0.08815229356454882 53 22
+max(6.1) 0.9545881821681359 53 25
+negative min rank gap -9.0 279 2

@@ -1,0 +1,12 @@
+h 400 gaps 0.00011572278623503116 0.00011565327959953936 reserve 0.05883179224292462 H [-0.11139506065151329, -0.5079350654303961, 1.5026401465419807, -0.4718907541838963] high 0.002528574752532583 vol 0.004325 0.006625
+h 10000 gaps 0.00011799752359834546 0.00010881777943476228 reserve 0.0737256001082405 H [-0.1810289398367761, -0.56415927064, 1.5180127267519545, -0.44709709076994897] high 0.002558393152943718 vol 0.004943852 0.005784408
+complete chart 0
+complete chart 6
+complete chart 12
+complete chart 18
+larger precision check False Counter({'low boxes': 3471, 'high boxes': 2144, 'bins': 259, 'U1 tests': 228, 'U2 tests': 174}) min(8.6) margins [Fraction(9, 20000000), Fraction(1, 10000000)]
+complete chart 0
+complete chart 6
+complete chart 12
+complete chart 18
+larger precision check True Counter({'low boxes': 3471, 'high boxes': 2144, 'bins': 259, 'U1 tests': 228, 'U2 tests': 174}) min(8.6) margins [Fraction(9, 20000000), Fraction(1, 10000000)]

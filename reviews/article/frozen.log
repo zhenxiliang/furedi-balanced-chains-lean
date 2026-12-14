@@ -1,0 +1,7 @@
+Manifest 934 83494df9dbe0fab953611325134eb40f83e8868753c2685532617c3892292077
+Local modules reachable 930 of 931
+Not imported locally ['ProofAudit']
+External module count 31
+paper/chains.tex ba91d019c90beec9b2bb22e623a939e5985faf61c7f0a0e96fa54117720ad165
+paper/chains.pdf 2b4c3ed6eb626f5787e610fa5b8087129de850a117d48b45fdce762da98a3767
+reviews/source/Statement26.lean d503a84fedc2b614ade0627801dd06859708bc2835ea3054b21f289633a1f8cc

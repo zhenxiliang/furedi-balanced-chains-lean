@@ -1,0 +1,3 @@
+rare 8125 long 0 reverse 0 size 2 count 1 J,K 22 106
+Counter({'seam witnesses': 12623485, 'original length classes': 853682, 'actual ordinary overlaps': 851145, 'threshold groups': 62498, 'dimensions x pairing orders': 342})
+{'partial Z': 4203, 'limited E': 4277, 'single long zero at main': 4277, 'virtual requests': 4281, 'fixed short 0,1 at main': 4281, 'auxiliary pairs': 4375, 'odd mix': 8117, 'rare short': 8125}

@@ -1,0 +1,222 @@
+import FTLocal3079
+import FTLocal3119
+import FTLocal3159
+import FTLocal3199
+import FTLocal3239
+import FTLocal3279
+import FTLocal3319
+import FTLocal3359
+import FTLocal3399
+import FTLocal3439
+import FTMove3207
+
+/-! Consecutive odd dimensions 3079 through 3477, including transfers. -/
+namespace Furedi.Outer.FiniteTable
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 10000
+
+theorem span3079 {m : ℕ} (lo : 1539 ≤ m) (hi : m ≤ 1738) :
+    Solved (2*m+1) := by
+  interval_cases m
+  · exact dim3079
+  · exact dim3081
+  · exact dim3083
+  · exact dim3085
+  · exact dim3087
+  · exact dim3089
+  · exact dim3091
+  · exact dim3093
+  · exact dim3095
+  · exact dim3097
+  · exact dim3099
+  · exact dim3101
+  · exact dim3103
+  · exact dim3105
+  · exact dim3107
+  · exact dim3109
+  · exact dim3111
+  · exact dim3113
+  · exact dim3115
+  · exact dim3117
+  · exact dim3119
+  · exact dim3121
+  · exact dim3123
+  · exact dim3125
+  · exact dim3127
+  · exact dim3129
+  · exact dim3131
+  · exact dim3133
+  · exact dim3135
+  · exact dim3137
+  · exact dim3139
+  · exact dim3141
+  · exact dim3143
+  · exact dim3145
+  · exact dim3147
+  · exact dim3149
+  · exact dim3151
+  · exact dim3153
+  · exact dim3155
+  · exact dim3157
+  · exact dim3159
+  · exact dim3161
+  · exact dim3163
+  · exact dim3165
+  · exact dim3167
+  · exact dim3169
+  · exact dim3171
+  · exact dim3173
+  · exact dim3175
+  · exact dim3177
+  · exact dim3179
+  · exact dim3181
+  · exact dim3183
+  · exact dim3185
+  · exact dim3187
+  · exact dim3189
+  · exact dim3191
+  · exact dim3193
+  · exact dim3195
+  · exact dim3197
+  · exact dim3199
+  · exact dim3201
+  · exact dim3203
+  · exact dim3205
+  · exact dim3207
+  · exact dim3209
+  · exact dim3211
+  · exact dim3213
+  · exact dim3215
+  · exact dim3217
+  · exact dim3219
+  · exact dim3221
+  · exact dim3223
+  · exact dim3225
+  · exact dim3227
+  · exact dim3229
+  · exact dim3231
+  · exact dim3233
+  · exact dim3235
+  · exact dim3237
+  · exact dim3239
+  · exact dim3241
+  · exact dim3243
+  · exact dim3245
+  · exact dim3247
+  · exact dim3249
+  · exact dim3251
+  · exact dim3253
+  · exact dim3255
+  · exact dim3257
+  · exact dim3259
+  · exact dim3261
+  · exact dim3263
+  · exact dim3265
+  · exact dim3267
+  · exact dim3269
+  · exact dim3271
+  · exact dim3273
+  · exact dim3275
+  · exact dim3277
+  · exact dim3279
+  · exact dim3281
+  · exact dim3283
+  · exact dim3285
+  · exact dim3287
+  · exact dim3289
+  · exact dim3291
+  · exact dim3293
+  · exact dim3295
+  · exact dim3297
+  · exact dim3299
+  · exact dim3301
+  · exact dim3303
+  · exact dim3305
+  · exact dim3307
+  · exact dim3309
+  · exact dim3311
+  · exact dim3313
+  · exact dim3315
+  · exact dim3317
+  · exact dim3319
+  · exact dim3321
+  · exact dim3323
+  · exact dim3325
+  · exact dim3327
+  · exact dim3329
+  · exact dim3331
+  · exact dim3333
+  · exact dim3335
+  · exact dim3337
+  · exact dim3339
+  · exact dim3341
+  · exact dim3343
+  · exact dim3345
+  · exact dim3347
+  · exact dim3349
+  · exact dim3351
+  · exact dim3353
+  · exact dim3355
+  · exact dim3357
+  · exact dim3359
+  · exact dim3361
+  · exact dim3363
+  · exact dim3365
+  · exact dim3367
+  · exact dim3369
+  · exact dim3371
+  · exact dim3373
+  · exact dim3375
+  · exact dim3377
+  · exact dim3379
+  · exact dim3381
+  · exact dim3383
+  · exact dim3385
+  · exact dim3387
+  · exact dim3389
+  · exact dim3391
+  · exact dim3393
+  · exact dim3395
+  · exact dim3397
+  · exact dim3399
+  · exact dim3401
+  · exact dim3403
+  · exact dim3405
+  · exact dim3407
+  · exact dim3409
+  · exact dim3411
+  · exact dim3413
+  · exact dim3415
+  · exact dim3417
+  · exact dim3419
+  · exact dim3421
+  · exact dim3423
+  · exact dim3425
+  · exact dim3427
+  · exact dim3429
+  · exact dim3431
+  · exact dim3433
+  · exact dim3435
+  · exact dim3437
+  · exact dim3439
+  · exact dim3441
+  · exact dim3443
+  · exact dim3445
+  · exact dim3447
+  · exact dim3449
+  · exact dim3451
+  · exact dim3453
+  · exact dim3455
+  · exact dim3457
+  · exact dim3459
+  · exact dim3461
+  · exact dim3463
+  · exact dim3465
+  · exact dim3467
+  · exact dim3469
+  · exact dim3471
+  · exact dim3473
+  · exact dim3475
+  · exact dim3477
+
+end Furedi.Outer.FiniteTable

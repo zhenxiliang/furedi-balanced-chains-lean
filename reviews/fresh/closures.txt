@@ -1,0 +1,5 @@
+closure Furedi.exact_minimum 1 56975 0 #[propext, Quot.sound, Classical.choice]
+closure Furedi.extend_every_matching 1 56360 0 #[Quot.sound, propext, Classical.choice]
+closure Furedi.furedi 1 56987 0 #[propext, Quot.sound, Classical.choice]
+closure Furedi.labeled 1 56994 0 #[propext, Quot.sound, Classical.choice]
+closure Furedi.optimal 1 56989 0 #[Classical.choice, propext, Quot.sound]

@@ -1,0 +1,223 @@
+import FTLocal679
+import FTLocal719
+import FTLocal759
+import FTLocal799
+import FTLocal839
+import FTLocal879
+import FTLocal919
+import FTLocal959
+import FTLocal999
+import FTLocal1039
+import FTMove279
+import FTMove967
+
+/-! Consecutive odd dimensions 679 through 1077, including transfers. -/
+namespace Furedi.Outer.FiniteTable
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 10000
+
+theorem span679 {m : ℕ} (lo : 339 ≤ m) (hi : m ≤ 538) :
+    Solved (2*m+1) := by
+  interval_cases m
+  · exact dim679
+  · exact dim681
+  · exact dim683
+  · exact dim685
+  · exact dim687
+  · exact dim689
+  · exact dim691
+  · exact dim693
+  · exact dim695
+  · exact dim697
+  · exact dim699
+  · exact dim701
+  · exact dim703
+  · exact dim705
+  · exact dim707
+  · exact dim709
+  · exact dim711
+  · exact dim713
+  · exact dim715
+  · exact dim717
+  · exact dim719
+  · exact dim721
+  · exact dim723
+  · exact dim725
+  · exact dim727
+  · exact dim729
+  · exact dim731
+  · exact dim733
+  · exact dim735
+  · exact dim737
+  · exact dim739
+  · exact dim741
+  · exact dim743
+  · exact dim745
+  · exact dim747
+  · exact dim749
+  · exact dim751
+  · exact dim753
+  · exact dim755
+  · exact dim757
+  · exact dim759
+  · exact dim761
+  · exact dim763
+  · exact dim765
+  · exact dim767
+  · exact dim769
+  · exact dim771
+  · exact dim773
+  · exact dim775
+  · exact dim777
+  · exact dim779
+  · exact dim781
+  · exact dim783
+  · exact dim785
+  · exact dim787
+  · exact dim789
+  · exact dim791
+  · exact dim793
+  · exact dim795
+  · exact dim797
+  · exact dim799
+  · exact dim801
+  · exact dim803
+  · exact dim805
+  · exact dim807
+  · exact dim809
+  · exact dim811
+  · exact dim813
+  · exact dim815
+  · exact dim817
+  · exact dim819
+  · exact dim821
+  · exact dim823
+  · exact dim825
+  · exact dim827
+  · exact dim829
+  · exact dim831
+  · exact dim833
+  · exact dim835
+  · exact dim837
+  · exact dim839
+  · exact dim841
+  · exact dim843
+  · exact dim845
+  · exact dim847
+  · exact dim849
+  · exact dim851
+  · exact dim853
+  · exact dim855
+  · exact dim857
+  · exact dim859
+  · exact dim861
+  · exact dim863
+  · exact dim865
+  · exact dim867
+  · exact dim869
+  · exact dim871
+  · exact dim873
+  · exact dim875
+  · exact dim877
+  · exact dim879
+  · exact dim881
+  · exact dim883
+  · exact dim885
+  · exact dim887
+  · exact dim889
+  · exact dim891
+  · exact dim893
+  · exact dim895
+  · exact dim897
+  · exact dim899
+  · exact dim901
+  · exact dim903
+  · exact dim905
+  · exact dim907
+  · exact dim909
+  · exact dim911
+  · exact dim913
+  · exact dim915
+  · exact dim917
+  · exact dim919
+  · exact dim921
+  · exact dim923
+  · exact dim925
+  · exact dim927
+  · exact dim929
+  · exact dim931
+  · exact dim933
+  · exact dim935
+  · exact dim937
+  · exact dim939
+  · exact dim941
+  · exact dim943
+  · exact dim945
+  · exact dim947
+  · exact dim949
+  · exact dim951
+  · exact dim953
+  · exact dim955
+  · exact dim957
+  · exact dim959
+  · exact dim961
+  · exact dim963
+  · exact dim965
+  · exact dim967
+  · exact dim969
+  · exact dim971
+  · exact dim973
+  · exact dim975
+  · exact dim977
+  · exact dim979
+  · exact dim981
+  · exact dim983
+  · exact dim985
+  · exact dim987
+  · exact dim989
+  · exact dim991
+  · exact dim993
+  · exact dim995
+  · exact dim997
+  · exact dim999
+  · exact dim1001
+  · exact dim1003
+  · exact dim1005
+  · exact dim1007
+  · exact dim1009
+  · exact dim1011
+  · exact dim1013
+  · exact dim1015
+  · exact dim1017
+  · exact dim1019
+  · exact dim1021
+  · exact dim1023
+  · exact dim1025
+  · exact dim1027
+  · exact dim1029
+  · exact dim1031
+  · exact dim1033
+  · exact dim1035
+  · exact dim1037
+  · exact dim1039
+  · exact dim1041
+  · exact dim1043
+  · exact dim1045
+  · exact dim1047
+  · exact dim1049
+  · exact dim1051
+  · exact dim1053
+  · exact dim1055
+  · exact dim1057
+  · exact dim1059
+  · exact dim1061
+  · exact dim1063
+  · exact dim1065
+  · exact dim1067
+  · exact dim1069
+  · exact dim1071
+  · exact dim1073
+  · exact dim1075
+  · exact dim1077
+
+end Furedi.Outer.FiniteTable

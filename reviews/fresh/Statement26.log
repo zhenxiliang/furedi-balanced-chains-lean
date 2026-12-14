@@ -1,0 +1,63 @@
+theorem Verify26.confirm : ∀ (n : ℕ),
+  ∃ A,
+    #A = n.choose (n / 2) ∧
+      (∀ C ∈ A, C.Nonempty) ∧
+        (∀ C ∈ A, ∀ X ∈ C, ∀ Y ∈ C, X ⊆ Y ∨ Y ⊆ X) ∧
+          (∀ (X : Finset (Fin n)), ∃! C, C ∈ A ∧ X ∈ C) ∧ ∀ C ∈ A, ∀ D ∈ A, #C ≤ #D + 1 :=
+fun n =>
+  Exists.casesOn (Furedi.furedi n) fun B h =>
+    And.casesOn h fun p right =>
+      And.casesOn right fun c right =>
+        And.casesOn right fun u right =>
+          And.casesOn right fun left d =>
+            let_fun inj := fun ⦃i j⦄ eq => Exists.casesOn (p i) fun x h => ExistsUnique.unique (u x) h (eq ▸ h);
+            Exists.intro (image B univ)
+              ⟨Eq.mpr (id (congrArg (fun _a => _a = n.choose (n / 2)) (card_image_of_injective univ inj)))
+                  (Eq.mpr (id (congrArg (fun _a => _a = n.choose (n / 2)) card_univ))
+                    (Eq.mpr (id (congrArg (fun _a => _a = n.choose (n / 2)) (Fintype.card_fin (n.choose (n / 2)))))
+                      (Eq.refl (n.choose (n / 2))))),
+                ⟨fun C h =>
+                  Exists.casesOn (mem_image.mp h) fun i h_1 =>
+                    And.casesOn h_1 fun left right =>
+                      Eq.ndrec (motive := fun C => C ∈ image B univ → C.Nonempty) (fun h => p i) right h,
+                  ⟨fun C h =>
+                    Exists.casesOn (motive := fun x => ∀ X ∈ C, ∀ Y ∈ C, X ⊆ Y ∨ Y ⊆ X) (mem_image.mp h) fun i h_1 =>
+                      And.casesOn (motive := fun x => ∀ X ∈ C, ∀ Y ∈ C, X ⊆ Y ∨ Y ⊆ X) h_1 fun left right =>
+                        Eq.ndrec (motive := fun C => C ∈ image B univ → ∀ X ∈ C, ∀ Y ∈ C, X ⊆ Y ∨ Y ⊆ X) (fun h => c i)
+                          right h,
+                    ⟨fun X =>
+                      Exists.casesOn (u X) fun i h =>
+                        And.casesOn h fun x v =>
+                          Exists.intro (B i)
+                            ⟨⟨mem_image_of_mem B (mem_univ i), x⟩, fun C a =>
+                              And.casesOn a fun h y =>
+                                Exists.casesOn (mem_image.mp h) fun j h_1 =>
+                                  And.casesOn h_1 fun left right =>
+                                    Eq.ndrec (motive := fun C => C ∈ image B univ → X ∈ C → C = B i)
+                                      (fun h y => congrArg B (v j y)) right h y⟩,
+                      fun C h D k =>
+                      Exists.casesOn (mem_image.mp h) fun i h_1 =>
+                        And.casesOn h_1 fun left right =>
+                          Eq.ndrec (motive := fun C => C ∈ image B univ → #C ≤ #D + 1)
+                            (fun h =>
+                              Exists.casesOn (mem_image.mp k) fun j h =>
+                                And.casesOn h fun left right =>
+                                  Eq.ndrec (motive := fun D => D ∈ image B univ → #(B i) ≤ #D + 1) (fun k => d i j)
+                                    right k)
+                            right h⟩⟩⟩⟩
+'Verify26.confirm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.furedi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.labeled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.extend_every_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.all_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.Outer.Design.Middle.complete' depends on axioms: [propext, Quot.sound]
+'Furedi.Outer.Design.Panels.Map.all_panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.Outer.Design.Chart.high_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.Outer.FiniteTable.all_by_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.Outer.extend_by_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.balancedMin_le_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.compressed_4202' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.exact_counts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.prescribed_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Furedi.minimum_family' depends on axioms: [propext, Classical.choice, Quot.sound]

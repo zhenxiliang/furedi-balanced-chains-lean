@@ -1,0 +1,31 @@
+cff-version: "1.2.0"
+message: "Please cite the accompanying preprint and identify the commit used for verification."
+type: software
+title: "布尔格的全维均衡最少链分拆 — Lean 4 形式化证明"
+authors:
+  - name: "GPT"
+  - family-names: "甄"
+    given-names: "喜亮"
+  - family-names: "胡"
+    given-names: "涵"
+version: "2.6.0"
+license: "PolyForm-Noncommercial-1.0.0"
+keywords:
+  - extremal combinatorics
+  - Boolean lattice
+  - chain partitions
+  - formal verification
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "布尔格的全维均衡最少链分拆"
+  authors:
+    - name: "GPT"
+    - family-names: "甄"
+      given-names: "喜亮"
+    - family-names: "胡"
+      given-names: "涵"
+  year: 2026
+  month: 12
+  license: "CC-BY-NC-4.0"
+  notes: "内部复核稿，2026 年 12 月 14 日，附 Lean 4 形式化证明。"

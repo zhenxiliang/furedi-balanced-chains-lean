@@ -1,0 +1,12 @@
+completed through 0
+completed through 500
+completed through 1000
+completed through 1500
+completed through 2000
+completed through 2500
+completed through 3000
+completed through 3500
+completed through 4000
+failures 0
+Counter({'caps': 255627, 'low boxes': 205785, 'high boxes': 205785, 'second (9.2)': 198656, 'first (9.2)': 147397, 'active': 3389, 'nontrivial b': 1312, 'nontrivial a': 1036, 'vacant': 720, 'fall-by-difference': 236})
+{'largest packed cost': 135840919987420, 'min second': (9334461, 152, 1, 29621, 29693, 51), 'min first': (89597632, 52, 0, 3482, 3486, 18)}

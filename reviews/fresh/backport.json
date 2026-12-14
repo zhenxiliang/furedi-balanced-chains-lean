@@ -1,0 +1,39 @@
+{
+  "base_checker_sha256": "a47d538162ca38ff095381e1f51b450472e266fc61279c427f9db0ac5a3a0098",
+  "binary_sha256": "cd79e52e12af2988053976e357e9bb96e3c443dfdc3929cfea4937d6df204d0c",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "fix_commit": "57915af218086affceebcb9135811df05e5af083",
+  "fixed_checker_blob": "4d7147576fd9b9c464a44d4f89adc2f4a3d86d95",
+  "fixed_checker_sha256": "7f77a77eaed331a159cbcf64429c6bfc4a7a3706619f8f66c61f5136200f2b78",
+  "flags": [
+    "-std=c++14",
+    "-O3",
+    "-DNDEBUG",
+    "-DLEAN_USE_GMP",
+    "-DLEAN_AUTO_THREAD_FINALIZATION",
+    "-DLEAN_MULTI_THREAD",
+    "-DLEAN_MMAP",
+    "-DLEAN_BUILD_TYPE=Release_fix8060",
+    "-DLEAN_EXPORTING",
+    "-fwrapv"
+  ],
+  "generated_object_sha256": {
+    "gen/lean.cpp.o": "6a6dfd52788873e257bb2d42201384a673626a6e7994853060756d63ac6451b7",
+    "gen/shell.cpp.o": "3e2c1e4ee3295520f0cc15015811f07fe37731bff6e2eeca05982aa04d165d53",
+    "gen/type_checker.cpp.o": "a13b7d510ae4a0ca4e633e3ae2611ec9244340d1437f5a973dcb15adde7ee0a2"
+  },
+  "gmp_header_sha256": "62ef14fa3ae992f34e82a02cad36c08b2ff46e910803524d039b33489196778c",
+  "lean_dynamic_libraries": 0,
+  "lean_source": "6caaee842e9495688c1567e78c0e68dbb96942aa",
+  "old_checker_objects_in_static_archive_after_removal": 0,
+  "recommended_gmp_source_sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+  "release_static_sha256": {
+    "lib/lean/libInit.a": "86ff94db9283fdb274a0e85cc55abc608a6f98e8d8201390b27a54af5cbe3b08",
+    "lib/lean/libLean.a": "fe76b1d8ea947e0319255dd72595fcb7f97a6e0bf67277e8b4005991d713787f",
+    "lib/lean/libStd.a": "df44fa3b0b01d42a85a5775535a3f7ac07524b1781c36d894e2b25369147dedc",
+    "lib/lean/libleancpp.a": "eeb6a29bf992e72f9c3b2fed66c660bfccc875d21ce00851c646ecb8cdc09f17",
+    "lib/lean/libleanrt.a": "48812120e67fd0e713393ab79d6e49bf6902be64e266ea7d23668292bdda804d",
+    "lib/libgmp.a": "618f857b313e08711978f55a005230e9d6bce980ec064ea22ca832c26cb938cf",
+    "lib/libuv.a": "c72c92b7a9ffa2bddfed94f936da745fce53665c07d9695c53b0cb440ad78f9c"
+  }
+}
