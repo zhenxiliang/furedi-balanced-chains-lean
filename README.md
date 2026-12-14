@@ -4,6 +4,8 @@
 
 [论文 PDF](paper/chains.pdf)　·　[LaTeX 源稿](paper/chains.tex)　·　[Lean 主定理](lean/Furedi.lean)　·　[原题与定理对照](STATEMENT.md)　·　[复现指南](reviews/fresh/README.md)
 
+**商业使用须事先取得授权。** [申请商业授权](COMMERCIAL.md)　·　[非商业使用条款](LICENSE)
+
 把一个有限集合的所有子集排成若干条链，每条链中，后一个集合必须严格包含前一个。**如果链的条数已经减到最少，还能让最长链和最短链相差至多一个集合吗？**
 
 这是 Zoltán Füredi 在 [1985 年 Oberwolfach 会议上提出的问题](https://oda.mfo.de/bitstream/handle/mfo/940/full-text.pdf?sequence=1&isAllowed=y#page=21)。本文证明，对任意大小的有限集合，答案都是肯定的。每个子集恰好出现一次，每条链的长度都等于平均长度向下或向上取整的结果。

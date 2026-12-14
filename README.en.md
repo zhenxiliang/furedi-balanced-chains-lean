@@ -4,6 +4,8 @@
 
 [Paper in Chinese](paper/chains.pdf) · [LaTeX](paper/chains.tex) · [Lean theorems](lean/Furedi.lean) · [Statement comparison](STATEMENT.md) · [Verification](reviews/fresh/README.md)
 
+**Commercial use requires prior authorization.** [Request a commercial license](COMMERCIAL.md) · [Noncommercial terms](LICENSE)
+
 Arrange all subsets of a finite set into chains. Within each chain, every set must strictly contain its predecessor. **Can we use the fewest possible chains and still keep their lengths within one of each other?**
 
 Zoltán Füredi asked this question at [Oberwolfach in 1985](https://oda.mfo.de/bitstream/handle/mfo/940/full-text.pdf?sequence=1&isAllowed=y#page=21). The paper gives an affirmative answer in every dimension. Each subset occurs exactly once, and each chain has either the floor or the ceiling of the average length.
