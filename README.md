@@ -1,57 +1,66 @@
 # 布尔格的全维均衡最少链分拆
 
-**GPT、甄喜亮、胡涵**　·　2026 年 12 月 14 日　·　附 Lean 证明的研究稿　·　[English](README.en.md)
+**GPT、甄喜亮、胡涵**　·　研究预印本　·　2026 年 12 月 14 日　·　[English](README.en.md)
 
-[中文论文（PDF）](paper/chains.pdf) · [LaTeX 源文件](paper/chains.tex) · [主定理](lean/Furedi.lean) · [原题逐项对照](STATEMENT.md) · [手稿复审与修订](reviews/article/README.md) · [许可](LICENSE)
+[论文 PDF](paper/chains.pdf)　·　[LaTeX 源稿](paper/chains.tex)　·　[Lean 主定理](lean/Furedi.lean)　·　[原题与定理对照](STATEMENT.md)　·　[复现指南](reviews/fresh/README.md)
 
-> **内部复核稿**　[两人如何复核](CONTRIBUTING.md)　·　[引用信息](CITATION.cff)　·　[署名与来源](NOTICE.md)
->
-> 尚未经独立人类同行评审。复核记录只覆盖所列命题和文件，未核定全球优先权。
+把一个有限集合的所有子集排成若干条链，每条链中，后一个集合必须严格包含前一个。**如果链的条数已经减到最少，还能让最长链和最短链相差至多一个集合吗？**
 
-## 解决的问题
+这是 Zoltán Füredi 在 [1985 年 Oberwolfach 会议上提出的问题](https://oda.mfo.de/bitstream/handle/mfo/940/full-text.pdf?sequence=1&isAllowed=y#page=21)。本文证明，对任意大小的有限集合，答案都是肯定的。每个子集恰好出现一次，每条链的长度都等于平均长度向下或向上取整的结果。
 
-1985 年，Zoltán Füredi 在 [Oberwolfach 会议报告第 21 页](https://oda.mfo.de/bitstream/handle/mfo/940/full-text.pdf?sequence=1&isAllowed=y#page=21)提出，能否把一个 $n$ 元集的全部子集分成最少数目的链，同时使任两条链相差至多一个点。链按集合包含关系排序，允许跳过秩。[Sudakov、Tomon 与 Wagner 的猜想 1](https://people.math.ethz.ch/~sudakovb/uniform-chain-decompositions.pdf#page=2)给出等价的向下、向上取整表述。此前的渐近结果允许一小部分例外链。
+## 从三个元素看起
 
-**本稿给出覆盖全部维数的证明，现交由两位维护者复核。** 令
-$$
- W=\binom{n}{\lfloor n/2\rfloor},\qquad 2^n=kW+r,\qquad 0\le r<W.
-$$
-对每个 $n\ge0$，恰有 $W$ 条非空链可分拆整个布尔格。其中恰有 $r$ 条长 $k+1$，其余均长 $k$。这是链数和长短差的同时最优值。任何覆盖至少需要 $W$ 条链，因为同一条链至多包含一个中层集合。若 $r\ne0$，整数长度不可能全部相等。
+集合 {1, 2, 3} 有 8 个子集。三个单元素集合彼此都不包含，因此至少需要 3 条链。下表的两种分法都达到了这个下界。
 
-**附加结论。** 对奇维 $n=2m+1\ge53$，先任给从第 $m$ 秩到第 $m+1$ 秩的包含完美匹配，仍能把每对指定点放在同一条链上，且保持上述均衡长度。这里没有再指定哪些中央点须落在长链上。
+| 链 | 仅要求链数最少 | 同时要求链长均衡 |
+| :---: | --- | --- |
+| 1 | ∅ ⊂ {1} ⊂ {1, 2} ⊂ **{1, 2, 3}** | ∅ ⊂ {1} ⊂ {1, 2} |
+| 2 | {2} ⊂ {2, 3} | {2} ⊂ {2, 3} ⊂ **{1, 2, 3}** |
+| 3 | {3} ⊂ {1, 3} | {3} ⊂ {1, 3} |
+| **链长** | **4、2、2** | **3、3、2** |
 
-例如 $n=5$ 时 $W=10$，共有 32 个子集。结论给出两条四点链和八条三点链，且没有重复或遗漏。零维的分拆含一条链，链中只有空集。
+把全集从第一条链移到第二条链末尾，就能把长短差从 2 降到 1。这个操作可行，因为全集包含第二条链上的每个集合。一般情况下，从长链中取出的集合可能与短链中的某个集合互不包含，不能直接移过去。
 
-## 形式命题
+## 为什么这个结论有意义
 
-| 定理 | 精确含义 |
+**链数和链长受到不同的限制。** 含有相同个数元素的不同子集不能放在同一条链上。中间一层的子集最多，决定了链数的下界。链数确定后，子集总数能否被链数整除，又决定了长短差最小可能是 0 还是 1。定理说明，集合之间的包含关系允许这两个下界同时达到。
+
+[Sudakov、Tomon 和 Wagner 的定理 1](https://people.math.ethz.ch/~sudakovb/uniform-chain-decompositions.pdf#page=2)给出了渐近结果。随着维数增大，除占比趋于零的例外链外，其余链的长度都接近平均值。本文的结论适用于**每个维数、每一条链**，允许的长度精确到相邻的两个整数。
+
+## 主定理
+
+记 $B_n$ 为一个 $n$ 元集的所有子集按包含关系组成的布尔格。链长按链中的集合数计算，相邻集合的大小可以相差超过一。令 $W$ 为中间层的大小，将子集总数除以 $W$，记商为 $k$，余数为 $r$。
+
+```math
+W=\binom{n}{\lfloor n/2\rfloor}, \qquad 2^n=kW+r, \qquad 0\le r<W.
+```
+
+对每个非负整数 $n$，都存在一个恰含 $W$ 条非空链的分拆。其中 **$r$ 条链长为 $k+1$，其余 $W-r$ 条链长为 $k$**。例如 $n=5$ 时，32 个子集分成 10 条链，恰有 2 条长为 4，8 条长为 3。
+
+**指定中间两层的配对。** 当 $n=2m+1\ge 53$ 时，还可以预先将每个 $m$ 元子集与包含它的一个 $m+1$ 元子集一一配对。无论给定哪一种这样的配对，都能让每一对出现在同一条链上，同时保持链数最少、链长均衡。
+
+[Griggs 的一般问题](https://math.mit.edu/~rstan/papers/taor.pdf#page=5)允许指定满足主序条件的任意链长表。这里处理的是链数最少且长度均衡的情形。
+
+## 证明思路
+
+奇数维时，把布尔格从中间分成上下两半。即使上下两半各自均衡，两条较长的半链拼在一起，仍可能超过允许的长度。证明先把外层的链切成整数长度的段，用分数匹配把这些段接到内层。对于某些成对的半链，构造会暂时保留一个可以分给任一方的集合。等中间两层的配对确定后，再决定这个集合的归属，从而控制拼接后的总长度。
+
+从奇数维到下一偶数维，只需复制一次分拆。第一份保留原集合，第二份在每个集合中加入新元素。子集总数和中间层大小都加倍，链长保持不变。零维只有空集，单独构成一条链。
+
+| 数学结论 | 证明入口 |
 | --- | --- |
-| `Furedi.furedi` | 只给维数，输出按商余数排序的链族、非空性、两两可比性、逐点唯一归属、准确长度和均衡性。 |
-| `Furedi.optimal` | 同时给出存在性和任意覆盖的链数下界，比较族可重叠。 |
-| `Furedi.labeled` | 对恰有 $W$ 项、和为 $2^n$、差至多一的指定长度表，按给定次序实现。 |
-| `Furedi.extend_every_matching` | 在 $n\ge53$ 的奇维中，按事先给定的任意中央包含匹配构造。 |
-| `Verify26.confirm` | 用由链组成的有限集重新陈述，无行号或项目内部定义。 |
+| 全维分拆、最少链数与精确链长 | [`Furedi.furedi`、`Furedi.optimal`](lean/Furedi.lean) |
+| 按给定顺序排列长短链、保留指定配对 | [`Furedi.labeled`、`Furedi.extend_every_matching`](lean/Furedi.lean) |
+| 用无序链族独立表述原题 | [`Verify26.confirm`](reviews/source/Statement26.lean) |
+| 0 至 52 维的证书与奇偶维转换 | [数据来源](finite/README.md) · [GFiniteAll](lean/GFiniteAll.lean) |
+| 53 至 4201 的奇数维 | [53 至 119](SHORT.md) · [121 至 4201](FT_COMPACT.md) · [XAComplete](lean/XAComplete.lean) |
+| 从 4203 起的奇数维 | [整数构造](INTEGER_BOOK.md) · [区间覆盖](INTERVAL_LEAN.md) · [FullAssemble](lean/FullAssemble.lean) |
 
-[一般 Griggs 猜想](https://math.mit.edu/~rstan/papers/taor.pdf#page=5)问的是所有满足主序约束的指定长度表。表中的 `labeled` 仍要求均衡及最少链数。此前的独立定理 [Furedi320](lean/Furedi320.lean) 还在 $n\ge2^{320}$ 下实现每个可行链数的均衡表。全维主结论没有维数门槛。
+另一个[关于链数的定理](lean/Furedi320.lean)表明，当 $n\ge 2^{320}$ 时，从 $W$ 到 $2^n$ 之间的每一个整数都可以作为均衡分拆的链数。这个维数限制仅用于允许任意链数的推广。
 
-## 证明的关键
+## 复现与引用
 
-以奇数维为主。沿新增坐标复制一份奇数维分拆，体积和宽度都翻倍，给出下一偶数维。对每个半格，先按外带原链长度分配整数切段模板。内带的显式分数匹配吸收各段代表，同一秩中的负相关估计保证全部接合同时可行。两个半格的可交换点在给定中央匹配后再决定归属，因而能避免把两条不合适的半链接在一起。
-
-| 区段 | 数值输入和数学引理 | 合并入口 |
-| --- | --- | --- |
-| $0\le n\le52$ | [显式链、轨道运输与数据来源](finite/README.md) | [GFiniteAll](lean/GFiniteAll.lean) |
-| 53 至 119 的奇维 | [34 份库存与空项放置](SHORT.md)，[局部误差](lean/XAMetric.lean) | [XAComplete](lean/XAComplete.lean) |
-| 121 至 4201 的奇维 | [2041 份整数模板，含 117 个移动组](FT_COMPACT.md) | [FTComplete](lean/FTComplete.lean) |
-| $n\ge4203$ 的奇维，$40\le h<400$ | [4109 个整数区间](INTERVAL_LEAN.md) | [MIAll](lean/MIAll.lean) |
-| $400\le h<10000$ | 21 组高度与余量区间 | [PBlocks](lean/PBlocks.lean) |
-| $h\ge10000$ | 统一秩宽、转折和体积估计 | [DWHigh](lean/DWHigh.lean) |
-
-这里 $h=\lfloor2^{n-1}/W\rfloor$。[有理夹逼](lean/DWBounds.lean)和[参数证明](lean/DWSize.lean)保证后三段没有缺口。它们共享[整数装配与严格前缀的推导](INTEGER_BOOK.md)。[总入口](lean/Furedi.lean)用 `all_checks` 显式提供 [FullStrips](lean/FullStrips.lean) 的两个参数条件。因此无需假设证书总是存在。
-
-## 复现数据与手稿
-
-下列命令在仓库根目录运行。使用 Python 3.9 以上版本并保留断言。全部数学证明都直接使用发布的 Lean 源文件。复算脚本不需要外部求解器。
+在仓库根目录使用 Python 3.9 或更高版本运行以下命令，依次核对源码与编译记录、重新生成 545 个数据模块、复算论文中的数值估计。
 
 ```sh
 python3 -B -I scripts/verify_snapshot.py
@@ -59,8 +68,8 @@ python3 -B -I scripts/reproduce.py
 python3 -B -I reviews/article/replay.py
 ```
 
-第一条核对源码与归档编译记录。第二条在临时目录重新生成 545 份证书和合并模块，并与已发布文件逐字节比较。第三条运行论文审查中的独立复算，以及秩宽与分位表的另两份算术复核。详见[生成记录](reviews/reproduce.log)及[审稿复跑说明](reviews/article/README.md)。低维原始数据来自 [Robert Barritz 的第三版支持包](https://doi.org/10.5281/zenodo.25129879)，原 CC0 数据沿用 CC0。手稿重排见[排版说明](paper/README.md)。
+Lean 构建使用带[上游修复 #8060](https://github.com/leanprover/lean4/pull/8060) 的 4.19.0。上述脚本不运行 Lean。独立的全量内核重放尚无完整通过记录。详见[编译与命题核验](reviews/fresh/README.md)、[论文修订记录](reviews/article/README.md)和[排版说明](paper/README.md)。
 
-## 复核状态
+本文为预印本，尚未经独立同行评审。GPT 参与了推导、写作与形式化。0 至 52 维使用 [Robert Barritz 的整数证书数据](finite/README.md)，沿用 CC0 许可。原创代码采用 PolyForm Noncommercial 1.0.0，论文和原创文档采用 CC BY-NC 4.0。
 
-[复验指南与记录](reviews/fresh/README.md)列出已核对的 931 个编译模块、12 项命题比较、64 个故意改错的命题及其拒绝记录。归档使用带[上游修复 #8060](https://github.com/leanprover/lean4/commit/57915af218086affceebcb9135811df05e5af083) 的 Lean 4.19.0。仅安装版本锁指向的发行版无法复现同一个检查器。独立的全量内核重放尚未取得完整通过记录。
+[引用信息](CITATION.cff)　·　[署名与来源](NOTICE.md)　·　[许可](LICENSE)　·　[勘误与问题反馈](CONTRIBUTING.md)
